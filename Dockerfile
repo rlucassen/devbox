@@ -5,6 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # git, gh CLI (apt repo) and azure-cli (MS install script) prerequisites
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl wget git ca-certificates gnupg lsb-release sudo tmux vim iputils-ping \
+        python3 python3-pip python3-venv \
     && mkdir -p -m 755 /etc/apt/keyrings \
     && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /etc/apt/keyrings/githubcli-archive-keyring.gpg \
     && chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
@@ -65,4 +66,7 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | b
 # of what's bind-mounted over $HOME (system-wide bashrc, not ~/.bashrc).
 RUN echo '\nexport NVM_DIR=/opt/nvm\n[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' | sudo tee -a /etc/bash.bashrc >/dev/null
 
-CMD ["sleep", "infinity"]
+# Starts `claude rc` (Remote Control) in a tmux session "claude", then sleeps. Run with
+# init: true in compose, so leftover child processes get reaped.
+COPY --chmod=755 devbox-start /usr/local/bin/devbox-start
+CMD ["devbox-start"]

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Container start: Claude Code Remote Control in a tmux session "claude" in /workspace,
+# then keep the container alive. Attach with: docker exec -it devbox tmux attach -t claude
+cd /workspace
+if ! tmux has-session -t claude 2>/dev/null; then
+  # Restart after a failure (e.g. no network yet right after a NAS boot); Ctrl-C leaves a shell in the window.
+  tmux new-session -d -s claude -c /workspace \
+    'until claude rc; do echo "claude rc stopped; restarting in 10 s (Ctrl-C to stop)"; sleep 10; done; exec bash'
+fi
+exec sleep infinity

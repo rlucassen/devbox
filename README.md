@@ -3,7 +3,7 @@
 Source for the `devbox` image: a personal dev container for this NAS —
 .NET SDK, git, GitHub CLI, Azure CLI, Docker CLI (docker-outside-of-docker,
 talking to the NAS's own Docker Engine over a bind-mounted socket), Claude
-Code, Codex CLI, OpenSpec CLI, PowerShell, tmux, vim. Runtime config (`docker-compose.yml`)
+Code, Codex CLI, OpenSpec CLI, PowerShell, Python 3 (with pip and venv), tmux, vim. Runtime config (`docker-compose.yml`)
 lives in the deploy repo, not here — see the `devbox/` folder in
 [`rlucassen/docker-containers`](https://github.com/rlucassen/docker-containers).
 
@@ -13,6 +13,9 @@ lives in the deploy repo, not here — see the `devbox/` folder in
   matching the NAS's host uid/gid (1000:100) so files written back through
   bind mounts stay owned by the real user, and installs Node via nvm plus
   the Claude Code / Codex / OpenSpec CLIs.
+- `devbox-start` — the container's command: starts `claude rc` (Claude Code
+  Remote Control) in a tmux session `claude` in `/workspace`, restarting it if it
+  fails. Attach with `docker exec -it devbox tmux attach -t claude`.
 
 ## Building & deploying
 
