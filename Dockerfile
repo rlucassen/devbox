@@ -69,6 +69,10 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | b
 RUN sudo npx -y playwright@1.63.0 install-deps chromium \
     && sudo rm -rf /var/lib/apt/lists/* /root/.npm
 
+# SSH client; keys and config live in ~/.ssh on the persisted $HOME mount.
+RUN sudo apt-get update && sudo apt-get install -y --no-install-recommends openssh-client \
+    && sudo rm -rf /var/lib/apt/lists/*
+
 # Make the `nvm` shell function itself available in interactive shells regardless
 # of what's bind-mounted over $HOME (system-wide bashrc, not ~/.bashrc).
 RUN echo '\nexport NVM_DIR=/opt/nvm\n[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' | sudo tee -a /etc/bash.bashrc >/dev/null
