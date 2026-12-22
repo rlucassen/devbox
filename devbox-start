@@ -9,9 +9,10 @@ for entry in ${DEVBOX_RC_SESSIONS:-claude=/workspace}; do
   fi
   # "=" forces an exact name match.
   tmux has-session -t "=$name" 2>/dev/null && continue
+  # Without the flag, claude rc opens an empty session of its own at every start.
   # bash -i loads ~/.bashrc, which holds tokens for MCP servers. Restart after a failure (e.g. no
   # network yet right after a NAS boot); Ctrl-C leaves a shell in the window.
   tmux new-session -d -s "$name" -c "$dir" \
-    "trap : INT; bash -ic 'until claude rc; do echo \"claude rc stopped; restarting in 10 s (Ctrl-C to stop)\"; sleep 10; done'; exec bash"
+    "trap : INT; bash -ic 'until claude rc --no-create-session-in-dir; do echo \"claude rc stopped; restarting in 10 s (Ctrl-C to stop)\"; sleep 10; done'; exec bash"
 done
 exec sleep infinity
