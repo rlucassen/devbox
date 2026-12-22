@@ -15,8 +15,9 @@ lives in the deploy repo, not here — see the `devbox/` folder in
   bind mounts stay owned by the real user, and installs Node via nvm plus
   the Claude Code / Codex / OpenSpec CLIs.
 - `devbox-start` — the container's command: starts `claude rc` (Claude Code
-  Remote Control) in a tmux session `claude` in `/workspace`, restarting it if it
-  fails. Attach with `docker exec -it devbox tmux attach -t claude`.
+  Remote Control) in one tmux session per `name=directory` pair in
+  `DEVBOX_RC_SESSIONS` (space-separated, default `claude=/workspace`), restarting it
+  if it fails. Attach with `docker exec -it devbox tmux attach -t =claude`.
 
 ## Building & deploying
 

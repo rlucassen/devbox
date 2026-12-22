@@ -73,7 +73,7 @@ RUN sudo npx -y playwright@1.63.0 install-deps chromium \
 # of what's bind-mounted over $HOME (system-wide bashrc, not ~/.bashrc).
 RUN echo '\nexport NVM_DIR=/opt/nvm\n[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"' | sudo tee -a /etc/bash.bashrc >/dev/null
 
-# Starts `claude rc` (Remote Control) in a tmux session "claude", then sleeps. Run with
+# Starts `claude rc` (Remote Control) in tmux sessions (DEVBOX_RC_SESSIONS), then sleeps. Run with
 # init: true in compose, so leftover child processes get reaped.
 COPY --chmod=755 devbox-start /usr/local/bin/devbox-start
 CMD ["devbox-start"]
