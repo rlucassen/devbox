@@ -1,4 +1,6 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0
+# .NET 11 next to 10: projects still target both.
+COPY --from=mcr.microsoft.com/dotnet/sdk:11.0 /usr/share/dotnet /usr/share/dotnet
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -61,6 +63,11 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | b
     && npm install -g @anthropic-ai/claude-code azure-functions-core-tools@4 @openai/codex @fission-ai/openspec --unsafe-perm true \
     && NODE_BIN_DIR="$(dirname "$(nvm which default)")" \
     && for bin in node npm npx claude func codex openspec; do sudo ln -sf "$NODE_BIN_DIR/$bin" /usr/local/bin/"$bin"; done
+
+# System libraries for headless Chromium (Playwright screenshots and tests). The browsers
+# themselves download into ~/.cache/ms-playwright on the persisted $HOME mount.
+RUN sudo npx -y playwright@1.63.0 install-deps chromium \
+    && sudo rm -rf /var/lib/apt/lists/* /root/.npm
 
 # Make the `nvm` shell function itself available in interactive shells regardless
 # of what's bind-mounted over $HOME (system-wide bashrc, not ~/.bashrc).
